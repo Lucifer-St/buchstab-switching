@@ -38,6 +38,8 @@ QUICK VERIFICATION SUMMARY: ALL 4 CHECKS PASSED.
 | `lake env leanchecker -v BuchstabSwitchingK2.AllEvenOnePlusTwo` | 待顶层构建完成 |
 | 完整导出及可选外部检查器 | 未运行 |
 
+在顶层冷构建期间，对刚从本仓库源码编译出的基础数学模块另外执行了 `lake env leanchecker -v BuchstabSwitchingK2.Core.MultiplicativeOmega`。输出为 `replaying BuchstabSwitchingK2.Core.MultiplicativeOmega`，退出码 0，耗时 31.96 秒（含 Lake 启动）。此检查覆盖素因子重数的基础引理。
+
 `Challenge.lean:57:8: declaration uses 'sorry'` 来自独立挑战声明的预留位置。该声明的编译成功不能代替顶层证明的公理核对或独立内核回放。
 
 **复跑时的一个细节。** 在本机的锁定版本上，`lake build -j 2 Challenge` 退出码为 1，原文为 `error: unknown short option '-j'`。上表使用未带 `-j` 的原始构建命令。线程环境变量和作业对象限额分开记录。
