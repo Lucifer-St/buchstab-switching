@@ -1,0 +1,45 @@
+# Windows 11 独立复现记录 · Lucifer-St · 2026-11-29
+
+本次在全新检出的 `k2/` 中运行。七个锁定文件的两套校验和、四项静态审计及独立挑战声明的编译均已通过。主证明的冷构建仍在进行；本记录目前为部分复现。
+
+| 复现环境 | 本机记录 |
+| --- | --- |
+| 复现者 | @Lucifer-St（使用 Codex 执行并整理） |
+| 验证日期 | 2026-11-29（美东） |
+| 仓库提交 | `ce2f7538fd9ace0f85450c4cdc2d51c151e33685`，证明源码和构建配置无本地补丁 |
+| 系统 | Windows 11 Enterprise x86-64，构建号 26300 |
+| 硬件 | AMD Ryzen 9 9955HX，16 核 32 线程，系统可用物理内存总量约 31.2 GiB |
+| 工具链 | Lean `4.36.0`，`x86_64-w64-windows-gnu`，提交 `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`；Lake `5.0.0-src+611c117`；Python `3.10.6` |
+| 依赖与缓存 | Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`；从本机缓存复制九个依赖包，逐项比对 Git HEAD 与 `lake-manifest.json`。项目自身的 `.lake/build` 从空目录开始。 |
+
+## 完整性和静态审计
+
+Windows 检出时使用 `git -c core.autocrlf=false clone` 保留仓库换行。以下命令均从 `k2/` 执行。两个摘要工具来自 Git for Windows。
+
+```text
+md5sum -c verification/v2/CHECKSUMS.md5       exit 0, 7/7 OK
+sha256sum -c verification/v2/CHECKSUMS.sha256  exit 0, 7/7 OK
+python -B scripts/quick_verify.py              exit 0, 26.45 s
+QUICK VERIFICATION SUMMARY: ALL 4 CHECKS PASSED.
+```
+
+核对覆盖挑战声明、公理检查文件、顶层主定理文件、工具链和 Lake 的三个配置文件，以及论文 PDF。审计脚本核对了 Python 数值实现、命名与猜想隔离、证书与 Lean 常量的一致性，并扫描了 6,959 个 Lean 文件。
+
+## Lean 构建和核验
+
+构建进程继承 `LEAN_NUM_THREADS=2`，Windows Job Object 对此次构建的进程树设置了 14 GiB 提交内存上限。表中时间为墙钟时间。
+
+| 命令 | 结果 |
+| --- | --- |
+| `lake env lean --version` | 返回上述锁定版本 |
+| `lake build Challenge` | 退出码 0，239.05 秒。Lake 报告 `Build completed successfully (7394 jobs).`，含已有的上游缓存任务。 |
+| `lake build Challenge BuchstabSwitchingK2` | 正在冷构建证明库，结果待补 |
+| `lake env lean AxiomsCheckK2.lean` | 待顶层构建完成 |
+| `lake env leanchecker -v BuchstabSwitchingK2.AllEvenOnePlusTwo` | 待顶层构建完成 |
+| 完整导出及可选外部检查器 | 未运行 |
+
+`Challenge.lean:57:8: declaration uses 'sorry'` 来自独立挑战声明的预留位置。该声明的编译成功不能代替顶层证明的公理核对或独立内核回放。
+
+**复跑时的一个细节。** 在本机的锁定版本上，`lake build -j 2 Challenge` 退出码为 1，原文为 `error: unknown short option '-j'`。上表使用未带 `-j` 的原始构建命令。线程环境变量和作业对象限额分开记录。
+
+**证明范围。** 大于等于 `4 × 10^18` 的定理带有 Dirichlet L 函数的 GRH 前提。覆盖所有偶数的入口另带有限区间前提 `External.SmallEvenPremise`。本次复现记录不验证这两个前提本身。
