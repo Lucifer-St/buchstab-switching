@@ -1,6 +1,6 @@
 # Windows 11 独立复现记录 · Lucifer-St · 2026-11-29
 
-本次在全新检出的 `k2/` 中运行。七个锁定文件的两套校验和、四项静态审计及独立挑战声明的编译均已通过。主证明的冷构建仍在进行；本记录目前为部分复现。
+本次在全新检出的 `k2/` 中运行。七个锁定文件的两套校验和、四项静态审计及独立挑战声明的编译均已通过。本次仅完成部分复现。阶段 `build` 退出码为 1。
 
 | 复现环境 | 本机记录 |
 | --- | --- |
@@ -33,9 +33,9 @@ QUICK VERIFICATION SUMMARY: ALL 4 CHECKS PASSED.
 | --- | --- |
 | `lake env lean --version` | 返回上述锁定版本 |
 | `lake build Challenge` | 退出码 0，239.05 秒。Lake 报告 `Build completed successfully (7394 jobs).`，含已有的上游缓存任务。 |
-| `lake build Challenge BuchstabSwitchingK2` | 正在冷构建证明库，结果待补 |
-| `lake env lean AxiomsCheckK2.lean` | 待顶层构建完成 |
-| `lake env leanchecker -v BuchstabSwitchingK2.AllEvenOnePlusTwo` | 待顶层构建完成 |
+| `lake build Challenge BuchstabSwitchingK2` | 退出码 1，55234.73 秒（仅续跑段；首次冷构建在完成 4,087 个项目模块后中断，保留缓存续跑） |
+| `lake env lean AxiomsCheckK2.lean` | 未运行，前置步骤未完成 |
+| `lake env leanchecker -v BuchstabSwitchingK2.AllEvenOnePlusTwo` | 未运行，前置步骤未完成 |
 | 完整导出及可选外部检查器 | 未运行 |
 
 在顶层冷构建期间，对刚从本仓库源码编译出的基础数学模块另外执行了 `lake env leanchecker -v BuchstabSwitchingK2.Core.MultiplicativeOmega`。输出为 `replaying BuchstabSwitchingK2.Core.MultiplicativeOmega`，退出码 0，耗时 31.96 秒（含 Lake 启动）。此检查覆盖素因子重数的基础引理。

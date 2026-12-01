@@ -118,7 +118,7 @@ bash comparator/run_comparator.sh
 | 复现者 (Verifier) | 日期 (Date) | Commit | 系统与硬件 (OS / CPU / RAM) | Toolchain | 构建 / 缓存状态 (Build & Cache) | 独立内核检查 (Extra Kernel) | 报告 (Report) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 维护者开发机 (Maintainer v2) | `2026-11-29` | `c47c50856b` | `Linux container (cached shards)` | `v4.36.0` | 最终入口装配 PASS；`AxiomsCheckK2` `3.51s`；`quick_verify` `4/4` | `leanchecker` PASS (`5.55s`)；`leanexport` PASS (`300.23s`, `5.66 GB`)；外部导出核验待独立复现 | [`v2-2026-11-29.md`](v2-2026-11-29.md) |
-| @Lucifer-St | `2026-11-29` | `ce2f7538fd` | Windows 11 / Ryzen 9 9955HX / 31.2 GiB | `v4.36.0` | 部分复现：双校验锁、静态审计及 Challenge 编译通过；主证明冷构建中 | 待核验 | [报告](Lucifer-St-2026-11-29.md) |
+| @Lucifer-St | `2026-11-29` | `ce2f7538fd` | Windows 11 / Ryzen 9 9955HX / 31.2 GiB | `v4.36.0` | 部分复现，详见阶段退出码 | 基础模块回放通过 | [报告](Lucifer-St-2026-11-29.md) |
 <!-- 示例行 / Example row:
 | `@handle` | `2026-11-30` | `c47c50856b` | `Ubuntu 24.04 / 32c / 64 GiB` | `v4.36.0` | `XXm XXs` (from scratch + Mathlib cache) | `leanchecker` PASS + `nanoda_bin` PASS | [`handle-2026-11-30.md`](handle-2026-11-30.md) |
 -->
