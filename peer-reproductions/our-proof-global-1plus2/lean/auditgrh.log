@@ -1,0 +1,6 @@
+'ChenSections.section_two_under_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChenSections.section_three_under_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m6.915s
+user	0m3.816s
+sys	0m2.730s

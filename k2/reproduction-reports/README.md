@@ -119,6 +119,7 @@ bash comparator/run_comparator.sh
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 维护者开发机 (Maintainer v2) | `2026-11-29` | `c47c50856b` | `Linux container (cached shards)` | `v4.36.0` | 最终入口装配 PASS；`AxiomsCheckK2` `3.51s`；`quick_verify` `4/4` | `leanchecker` PASS (`5.55s`)；`leanexport` PASS (`300.23s`, `5.66 GB`)；外部导出核验待独立复现 | [`v2-2026-11-29.md`](v2-2026-11-29.md) |
 | @Lucifer-St | `2026-11-29` | `ce2f7538fd` | Windows 11 / Ryzen 9 9955HX / 31.2 GiB | `v4.36.0` | Windows 内存受限；以本机 Linux 补编余下 22 项 | 混合平台顶层公理检查、leanchecker 通过 | [报告](Lucifer-St-2026-11-29.md) |
+| @CarinaNebula18131 | `2026-11-30` | `ea6997f5cf` | Windows 11 / i7-13650HX (20 线程) / 63.6 GiB | `v4.36.0` | 部分复现：双校验锁 7/7、`quick_verify` `4/4`；`Challenge`、`Main`、`EastTrackClosure` 构建通过，全量构建未完成（预计 8–10 h） | `leanchecker` PASS（`Main`、`EastTrackClosure`）；16 条分层定理 `#print axioms` 仅三条标准公理 | [报告](CarinaNebula18131-2026-11-30.md) |
 <!-- 示例行 / Example row:
 | `@handle` | `2026-11-30` | `c47c50856b` | `Ubuntu 24.04 / 32c / 64 GiB` | `v4.36.0` | `XXm XXs` (from scratch + Mathlib cache) | `leanchecker` PASS + `nanoda_bin` PASS | [`handle-2026-11-30.md`](handle-2026-11-30.md) |
 -->

@@ -1,0 +1,14 @@
+⚠ [9047/9047] Built Statements (7.7s)
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (9047 jobs).
+
+real	0m16.756s
+user	0m12.960s
+sys	0m10.017s
+riemann field type == RiemannHypothesis : true
+primitive field type == PrimitiveDirichletLZerosOnLine body (Expr ==, binder names ignored) : false
+isDefEq : true
+
+real	0m9.266s
+user	0m5.795s
+sys	0m3.353s

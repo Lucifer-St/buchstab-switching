@@ -1,0 +1,72 @@
+{
+  "title": "A Lean 4 Formalization of the 1+2 Problem under Dirichlet GRH for N ≥ 4 × 10¹⁸",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Luo, Zhengwang",
+      "affiliation": "Sichuan University"
+    },
+    {
+      "name": "Song, Xidan",
+      "affiliation": "Wuhan University",
+      "orcid": "0000-0003-2612-6296"
+    },
+    {
+      "name": "Contributors from Million Youth's Goldbach Organization"
+    }
+  ],
+  "description": "<p>We formalize in Lean 4 (<code>v4.36.0</code>) with Mathlib a conditional form of Chen's theorem. Assuming the Generalized Riemann Hypothesis (GRH) for Dirichlet $L$-functions, every even integer $N \\ge 4\\times10^{18}$ can be written as $N = p + m$ with $p$ prime and $\\Omega(m) \\le 2$ (Theorem 1.1). The numerical verification of the Goldbach conjecture below $4\\times10^{18}$ by Oliveira e Silva, Herzog and Pardi enters as the explicit hypothesis <code>SmallEvenPremise</code>; with it, the same statement holds for every even $N \\ge 4$ (Corollary 1.2). The GRH hypothesis and the target statements are checked against <code>Challenge.lean</code> by <code>Iff.rfl</code>.</p><p>The range $N \\ge 4\\times10^{18}$ is treated in three parts. On $[4\\times10^{18}, 10^{1600}]$ we use a switching sieve on $1{,}885$ cells. On $[10^{1600}, 10^{25000}]$ a plain linear sieve suffices, on $551$ coarser cells. Above $10^{25000}$ an asymptotic argument combines a smoothed explicit formula, the Bordignon–Johnston–Starichkova linear sieve and a Selberg $\\Lambda^2$ bound with a bilinear dispersion estimate for semiprimes. The explicit prime-number estimates are proved from GRH inside Lean, among them $|\\psi(x)-x| \\le \\frac{199}{5000}\\sqrt{x}\\log^2 x$ for $x \\ge e^{19}$. The prime tables, which cover all $9{,}950{,}345$ odd primes up to $178{,}482{,}300$, are certified by the kernel. Every numerical certificate is checked by the Lean kernel, without floating-point arithmetic, without <code>native_decide</code> and without Lean dependencies beyond Mathlib. The main results depend only on the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p><p><strong>MSC 2020:</strong> Primary 11P32; Secondary 11N36, 68V20.<br> <strong>Keywords:</strong> Chen's theorem, Goldbach problem, $1+2$ representation, Generalized Riemann Hypothesis, Lean 4, Mathlib, formal verification, linear sieve, Selberg sieve, explicit formulas.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "Chen's theorem",
+    "Goldbach conjecture",
+    "1+2 problem",
+    "Generalized Riemann Hypothesis",
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "sieve methods",
+    "linear sieve",
+    "Selberg sieve",
+    "explicit formulas",
+    "MSC 11P32",
+    "MSC 11N36",
+    "MSC 68V20"
+  ],
+  "subjects": [
+    {
+      "term": "11P32: Goldbach-type theorems; other additive questions involving primes",
+      "identifier": "https://msc2020.org/11P32",
+      "scheme": "url"
+    },
+    {
+      "term": "11N36: Applications of sieve methods",
+      "identifier": "https://msc2020.org/11N36",
+      "scheme": "url"
+    },
+    {
+      "term": "68V20: Formalization of mathematics in connection with theorem provers",
+      "identifier": "https://msc2020.org/68V20",
+      "scheme": "url"
+    }
+  ],
+  "version": "2.1.3-interim",
+  "notes": "Dedicated to the 60th Anniversary of Chen's Theorem (1966–2026): Mathematics for the Millions. Version 2.1.3-interim adds an interim (in progress) report on our own-initiative independent reproduction of the contemporaneous Our Proof global 1+2 certificate (Shen-Li, Zenodo 24603388): replay of 22/104 author runs and an independent re-implementation covering 189 <= log N <= 269. It also rewrites the abstract and adds the corresponding author's ORCID; paper/k2/main.pdf is compiled from the current main.tex. Release branch: feat/k2-pure-grh-v436. Lean 4.36.0. Mathlib revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The staged artifact contained 6,960 Lean source files, 599,884 source lines, and 6,953 compiled .olean files. The audit checked 247 axiom lists, 1,427 switched-audit source/object pairs, and all four quick_verify.py checks. Lean module replay took 5.55 seconds. Exporting the all-even proof took 300.23 seconds. Source revision: c47c50856b45ccc869e226bc2b252ff3b251286d. Export size: 5,665,725,784 bytes. The export contains 151,053 theorem records. SHA-256: f7395d97ce50e35cc258bde2fd26be27fd5e9f1b28c65f2a3464d70417fb54af. Independent external-kernel verification is pending.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Visio-Vanitas/buchstab-switching/tree/c47c50856b45ccc869e226bc2b252ff3b251286d/k2",
+      "relation": "isSupplementedBy",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/Visio-Vanitas/buchstab-switching/tree/feat/k2-pure-grh-v436",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
+}

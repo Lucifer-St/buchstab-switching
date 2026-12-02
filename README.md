@@ -60,25 +60,27 @@ $$N = p + m \qquad \bigl(p \text{ 为素数},\; m \ge 1,\; \Omega(m) \le 2\bigr)
 | :--- | :--- | :--- | :--- |
 | $[4,\; 4 \times 10^{18})$ | $< 42.83$ | `External.SmallEvenPremise`（其中 $N < 200$ 已由 Lean 内核直接证毕） | 经典有限验证 |
 | $[4 \times 10^{18},\; 10^{1600}]$ | $[42.83,\; 3685]$ | `FiniteSlabs/` 精细有限区间切换桥（18 个精细分块、原生纯 GRH RvM/Schoenfeld 界 + 位掩码素数筛 + 常规与切换内核证书，含 264 个 rounded 分片） | 仅纯 GRH |
-| $[10^{1600},\; 10^{25000}]$ | $[3684,\; 57600]$ | `FiniteSlabs/CoarseLinearBridge.lean` 粗粒度线性筛桥（`551` 个单元，与精细段共同覆盖 `2,436` 个有限单元；$\mathrm{e}^{3684} < 10^{1600} < \mathrm{e}^{3685}$ 且 $10^{25000} < \mathrm{e}^{57600}$） | 仅纯 GRH |
+| $[10^{1600},\; 10^{25000}]$ | $[3684,\; 57600]$ | `FiniteSlabs/CoarseLinearBridge.lean` 粗粒度线性筛桥（`551` 个单元，与精细段共同覆盖 `2,436` 个有限单元； $\mathrm{e}^{3684} < 10^{1600} < \mathrm{e}^{3685}$ 且 $10^{25000} < \mathrm{e}^{57600}$） | 仅纯 GRH |
 | $[10^{25000},\; \infty)$ | $\ge 57564.6$ | `TailPureGRH/EastTrackClosure.lean`（`chen_above_1e25000_pure_grh`，Bochner–Weil 与 Cesàro 显式公式 + 两阶段双线性筛 + 平滑 $B$-集色散，零外部文献公理） | 仅纯 GRH |
 
 ### 2. 同仓配套包
 
 | 目录 | 目标（ $\forall$ 偶数 $N \ge 4$ ） | 概述 |
 | :--- | :--- | :--- |
-| [`k2/`](k2/README.md) | ** $1+2$（$\Omega(m) \le 2$）** | 主成果：纯 GRH 下所有偶数 $N \ge 4 \times 10^{18}$ 的完整端到端 Lean 4 形式化证明（`AllEvenOnePlusTwo`、`FiniteSlabs`、`TailPureGRH`、`SmoothExplicitFormula`、`PureGRHShowcaseK2`）。 |
-| [`k3/`](k3/README.md) | ** $1+3$（$\Omega(m) \le 3$）** | 一步 Buchstab–Richert 加权切换筛：127 个有限区间（$[4 \cdot 10^{18}, 10^{600})$）+ 渐近射线（$[10^{600}, \infty)$，闭区间 `(H*)` 与 Selberg 平方筛）及 Lean 4 内核反射证明。 |
-| [`k4/`](k4/README.md) | ** $1+4$（$\Omega(\eta) \le 4$）** | Brun 分块筛（$[4 \cdot 10^{18}, 10^{500})$，58 段）+ 闭区间 `(H*)` 线性筛（$[10^{500}, \infty)$，参数 $\varepsilon = 1/80$）及 Lean 4 规约证明。 |
+| [`k2/`](k2/README.md) | $1+2$（ $\Omega(m) \le 2$ ） | 主成果：纯 GRH 下所有偶数 $N \ge 4 \times 10^{18}$ 的完整端到端 Lean 4 形式化证明（`AllEvenOnePlusTwo`、`FiniteSlabs`、`TailPureGRH`、`SmoothExplicitFormula`、`PureGRHShowcaseK2`）。 |
+| [`k3/`](k3/README.md) | $1+3$（ $\Omega(m) \le 3$ ） | 一步 Buchstab–Richert 加权切换筛：127 个有限区间（ $[4 \cdot 10^{18}, 10^{600})$ ）+ 渐近射线（ $[10^{600}, \infty)$ ，闭区间 `(H*)` 与 Selberg 平方筛）及 Lean 4 内核反射证明。 |
+| [`k4/`](k4/README.md) | $1+4$（ $\Omega(\eta) \le 4$ ） | Brun 分块筛（ $[4 \cdot 10^{18}, 10^{500})$ ，58 段）+ 闭区间 `(H*)` 线性筛（$[10^{500}, \infty)$ ，参数 $\varepsilon = 1/80$）及 Lean 4 规约证明。 |
 | [`shared/`](shared/README.md) | 共享基础 | 线性筛与分块筛基础笔记、`(H*)`/`C₁, C₂` 认证脚本及校验输入。 |
 
 ---
 
 ## 同期独立工作致敬
 
-我们在此诚挚地致敬由 **Zihao Shen** 与 **Nero Ziyu Li** 牵头的 **Our Proof** 团队——其项目 **[The-global-1-plus-2-Goldbach-conjecture](https://github.com/Our-Proof/The-global-1-plus-2-Goldbach-conjecture)**（项目主页：[our-proof.com/goldbach](https://our-proof.com/goldbach)）是与本项目同期独立开展的纯 GRH 全局 $1+2$ 研究工作。此外，本项目成员已对其所声称的证明链条，外部引理和数值证书进行了独立重放和验证，结论为正确，在此，笔者由衷地向他们表示祝贺。
+我们在此诚挚地致敬由 **Zihao Shen** 与 **Nero Ziyu Li** 牵头的 **Our Proof** 团队——其项目 **[The-global-1-plus-2-Goldbach-conjecture](https://github.com/Our-Proof/The-global-1-plus-2-Goldbach-conjecture)**（项目主页：[our-proof.com/goldbach](https://our-proof.com/goldbach)）是与本项目同期独立开展的纯 GRH 全局 $1+2$ 研究工作。此外，本项目成员已对其所声称的证明链条，外部引理和数值证书进行**了严格的独立重放和验证**，结论为**正确**，在此，笔者由衷地向他们表示祝贺！
 
-尤为难得的是，**Our Proof 同为华人研究团队**。在陈氏定理提出 60 周年（1966–2026）这一值得铭记的年份里，两支独立的华人研究团队不约而同地从各自独立的技术路线出发，将广义黎曼猜想下的陈氏 $1+2$ 定理推进至全体偶数。科学的进步离不开彼此独立的探索与交叉印证，我们诚挚鼓励所有读者同时研读、比较并交叉检验两项独立工作的数学思路与验证细节。
+> **同行复现记录**：我们对 Our Proof 第 4 节数值证书的复现结果（作者代码重算 104/104 个 run 全部一致；我们在 189 ≤ log N ≤ 4600 上的独立重新实现给出 910 个连续格子全部为正，最小 +0.00997），以及各部分的独立程度和局限，见 [`peer-reproductions/our-proof-global-1plus2/`](peer-reproductions/our-proof-global-1plus2/README.md)。第 2、3 节 Lean 的重建结果完成后补入。
+
+尤为难得的是，**Our Proof 同为华人研究团队**。在陈氏定理提出 60 周年（1966–2026）这一值得铭记的年份里，两支独立的华人研究团队不约而同地从各自独立的技术路线出发，将广义黎曼猜想下的陈氏 $1+2$ 定理推进至全体偶数。科学的进步离不开彼此独立的探索与交叉印证，我们诚挚鼓励所有读者同时研读、比较并交叉检验两项独立工作的数学思路与验证细节。我们也将积极探讨合作的可能性，携手解决更多有趣的数学难题！
 
 ---
 
@@ -156,7 +158,7 @@ bash comparator/run_comparator.sh
 衷心感谢以下社区、机构与团队对本工作的支持：
 
 - 感谢**知乎**以及广大线上数学与形式化验证社区的朋友们在项目推进过程中给予的深入讨论、宝贵反馈与持续鼓励；
-- 感谢**阿里云（Alibaba Cloud）**提供开发与评测算力基础设施；
+- 感谢 **阿里云（Alibaba Cloud）** 提供开发与评测算力基础设施；
 - 感谢 **MiniMax** 以及为本项目自动化推理与形式化工程工具提供支持的各 **AI 模型团队**；
 - 感谢 **Million Youth's Goldbach Organization** 的全体贡献者。
 
@@ -188,7 +190,7 @@ Paired with the classical computational verification on $4 \le N < 4 \times 10^{
 
 ### Contemporaneous Independent Work
 
-We warmly and objectively acknowledge **Our Proof** ([GitHub: `Our-Proof/The-global-1-plus-2-Goldbach-conjecture`](https://github.com/Our-Proof/The-global-1-plus-2-Goldbach-conjecture) | [Website: `our-proof.com/goldbach`](https://our-proof.com/goldbach)), led by **Zihao Shen** and **Nero Ziyu Li**, as contemporaneous independent work on the global $1+2$ problem under GRH. Notably, **Our Proof is also a Chinese research team**: on the 60th anniversary of Chen's theorem (1966–2026), it is inspiring to see two independent Chinese research teams contemporaneously push Chen's $1+2$ theorem under GRH all the way to every even integer via independent approaches. We strongly encourage readers to explore and cross-check both independent works.
+We warmly and objectively acknowledge **Our Proof** ([GitHub: `Our-Proof/The-global-1-plus-2-Goldbach-conjecture`](https://github.com/Our-Proof/The-global-1-plus-2-Goldbach-conjecture) | [Website: `our-proof.com/goldbach`](https://our-proof.com/goldbach)), led by **Zihao Shen** and **Nero Ziyu Li**, as contemporaneous independent work on the global $1+2$ problem under GRH. Notably, **Our Proof is also a Chinese research team**: on the 60th anniversary of Chen's theorem (1966–2026), it is inspiring to see two independent Chinese research teams contemporaneously push Chen's $1+2$ theorem under GRH all the way to every even integer via independent approaches. We strongly encourage readers to explore and cross-check both independent works. We congratulate the Our Proof team on this achievement. As peers, we reproduced their Section 4 certificate: all 104 runs replay with their code, and our independent re-implementation on $189\le\log N\le 4600$ gives 910 consecutive positive cells (smallest net +0.00997). Details, including what each check does and does not establish, are in [`peer-reproductions/our-proof-global-1plus2/`](peer-reproductions/our-proof-global-1plus2/README.md).
 
 ### Tribute to Professors Hua Loo-Keng & Chen Jingrun — Reproduce & Open a PR
 

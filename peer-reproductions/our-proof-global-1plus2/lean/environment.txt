@@ -1,0 +1,9 @@
+ourproof repo HEAD: d5de7d8279fa276736c7413eae9557bd59670378
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679; grh-lean 72fead102f663d5c7a407964a13dc0cf9d977207
+deps via git at pinned revs: zeta 4704234, PNT 16a8986, LeanArchitect 9f3bb53, zeta-23 cec57f9, chen_theorem 11dcca8 (raw URL, sha256-checked)
+4
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           5           0          10          15
+Linux vm 6.18.44-fc-v880 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux
